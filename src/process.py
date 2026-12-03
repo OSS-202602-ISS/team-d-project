@@ -43,19 +43,12 @@ def filter_records(records: list[dict], min_score: int) -> list[dict]:
 
     Hints:
         * A list comprehension is enough: [r for r in records if ...]
-        * `tests/test_process.py` already checks this function - run
-          `python -m pytest` and make the failing test pass.
     """
-    raise NotImplementedError(
-        "filter_records() is blank 1 of 2 - implement it in src/process.py"
-    )
+    return [r for r in records if r["score"] >= min_score]
 
 
 def summarize(records: list[dict]) -> dict:
-    """TODO (blank 2 of 2) - describe the filtered records in one small dict.
-
-    Args:
-        records: the list returned by `filter_records`
+    """TODO (blank 2 of 2) - compute summary statistics over the records.
 
     Returns:
         A dictionary with exactly these three keys:
@@ -70,6 +63,13 @@ def summarize(records: list[dict]) -> dict:
           error.
         * `max(records, key=...)` and `sum(...) / len(...)` are all you need.
     """
-    raise NotImplementedError(
-        "summarize() is blank 2 of 2 - implement it in src/process.py"
-    )
+    if not records:
+        return {"count": 0, "highest": None, "average": 0.0}
+
+    highest = max(records, key=lambda r: r["score"])
+    average = round(sum(r["score"] for r in records) / len(records), 1)
+    return {
+        "count": len(records),
+        "highest": highest,
+        "average": average,
+    }
