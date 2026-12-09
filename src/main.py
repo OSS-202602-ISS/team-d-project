@@ -22,7 +22,7 @@ from src import io_utils, process
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Course project tool (template)")
-    parser.add_argument("--input", default="data/sample_input.csv", help="input CSV file")
+    parser.add_argument("--input", default="data/my_data.csv", help="input CSV file")
     parser.add_argument("--config", default="config.yaml", help="YAML config file")
     parser.add_argument("--excel", default="", help="optional .xlsx output path")
     return parser.parse_args(argv)
